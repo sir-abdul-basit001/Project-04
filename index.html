@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Search movies, explore ratings and discover movie details."
+    />
+    <title>CineScope | Movie Search App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="brand">
+        <span class="brand-icon">▶</span>
+        <span>CineScope</span>
+      </div>
+
+      <div class="hero-content">
+        <span class="eyebrow">MOVIE DISCOVERY</span>
+        <h1>Find your next <span>movie.</span></h1>
+        <p>Explore movies, ratings, posters and storylines.</p>
+
+        <form id="form" class="search-form" role="search">
+          <label class="sr-only" for="q">Movie title</label>
+          <input
+            id="q"
+            type="search"
+            placeholder="Search a movie, e.g. Interstellar"
+            autocomplete="off"
+            required
+          />
+          <button id="go" type="submit">Search</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="loading" id="loading" role="status" hidden>
+        <div class="spinner"></div>
+        <span>Searching movies...</span>
+      </div>
+
+      <p class="error" id="error" role="alert" hidden></p>
+
+      <article class="movie-card" id="card" hidden>
+        <div class="poster-wrap">
+          <img id="poster" alt="Movie poster" />
+        </div>
+
+        <div class="movie-info">
+          <span class="eyebrow">MOVIE DETAILS</span>
+          <h2 id="title"></h2>
+
+          <div class="meta">
+            <span id="year"></span>
+            <span id="runtime"></span>
+            <span id="rated"></span>
+          </div>
+
+          <div class="rating">
+            <span>★</span>
+            <strong id="rating"></strong>
+            <small>IMDb</small>
+          </div>
+
+          <p class="genre" id="genre"></p>
+          <p class="plot" id="plot"></p>
+
+          <div class="details">
+            <div>
+              <span>Director</span>
+              <strong id="director"></strong>
+            </div>
+            <div>
+              <span>Cast</span>
+              <strong id="actors"></strong>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <section class="recent" aria-labelledby="recentTitle">
+        <div class="section-heading">
+          <h2 id="recentTitle">Recent searches</h2>
+          <button id="clear" class="clear-btn" type="button" hidden>
+            Clear history
+          </button>
+        </div>
+
+        <div class="chips" id="chips"></div>
+        <p class="none" id="none">No searches yet.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>CineScope · Interndom Frontend Task 04</p>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
